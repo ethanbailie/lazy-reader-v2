@@ -2,14 +2,21 @@ package main
 
 import (
 	"fmt"
+	"log"
 
-	"lazy-reader-v2/tools"
+	"lazy-reader-v2/ingest"
+	"lazy-reader-v2/internal/config"
 )
 
 func main() {
-	body, err := tools.GetPapers(tools.QuerySettings{})
+	if _, err := config.Load(); err != nil {
+		log.Fatalf("startup configuration error: %v", err)
+	}
+
+	body, err := ingest.GetPapers(ingest.QuerySettings{})
 	if err != nil {
-		fmt.Println(err)
+		log.Printf("failed to fetch papers: %v", err)
+		return
 	}
 
 	fmt.Println(body)

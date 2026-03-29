@@ -1,4 +1,4 @@
-package tools
+package ingest
 
 import (
 	"io"
